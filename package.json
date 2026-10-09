@@ -27,12 +27,12 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "csrf-sync": "^4.2.1",
-    "dotenv": "^18.0.5",
+    "dotenv": "18.0.6",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
     "express-zod-safe": "^3.2.1",
     "mongodb": "^7.7.0",
-    "mongoose": "^9.10.4",
+    "mongoose": "9.11.1",
     "morgan": "^1.12.1",
     "multer": "^2.4.0",
     "swagger-themes": "^1.4.3",
@@ -59,6 +59,6 @@
     "tsc-alias": "^1.9.7",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.71.0"
+    "typescript-eslint": "8.71.1"
   }
 }
