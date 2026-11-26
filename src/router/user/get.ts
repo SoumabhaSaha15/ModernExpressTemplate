@@ -1,20 +1,21 @@
-import { z } from "zod";
-import { type Request, type Response } from "express";
-import { registry } from "#/configurations/open-api-docs";
+import { type Request, type Response } from 'express';
+import { z } from 'zod';
+
+import { registry } from '@/configurations/open-api-docs';
 
 const UserSchema = registry.register(
-  "User",
+  'User',
   z.object({
-    id: z.string().openapi({ example: "usr_123" }),
-    name: z.string().openapi({ example: "Alice" }),
-  })
+    id: z.string().openapi({ example: 'usr_123' }),
+    name: z.string().openapi({ example: 'Alice' }),
+  }),
 );
 
 // Register endpoint route
 registry.registerPath({
-  method: "get",
-  path: "/user",
-  summary: "Get user by ID",
+  method: 'get',
+  path: '/user',
+  summary: 'Get user by ID',
   // request: {
   //   params: z.object({
   //     id: z.string(),
@@ -22,9 +23,9 @@ registry.registerPath({
   // },
   responses: {
     200: {
-      description: "User details",
+      description: 'User details',
       content: {
-        "application/json": {
+        'application/json': {
           schema: UserSchema,
         },
       },
@@ -33,9 +34,8 @@ registry.registerPath({
 });
 
 export default async (_: Request, res: Response) => {
-
   res.json({
-    id: "usr_123",
-    name: "Alice",
+    id: 'usr_123',
+    name: 'Alice',
   });
-}
+};

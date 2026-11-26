@@ -5,7 +5,9 @@ A production-minded **Express 5 + TypeScript + MongoDB** starter for Node.js 22+
 Stop re-assembling the same boilerplate. Clone this, drop in your `.env`, and start writing routes.
 
 ---
+
 ## Initiate app with this command
+
 ```bash
   #npm
   npx degit SoumabhaSaha15/ModernExpressTemplate
@@ -43,7 +45,7 @@ Stop re-assembling the same boilerplate. Clone this, drop in your `.env`, and st
 Most Express starters give you an `app.js` and a prayer. This one ships the infrastructure decisions already made:
 
 - **Type-safe config** — environment variables are parsed and validated with Zod at boot. The app refuses to start on a bad config instead of failing mysteriously at runtime.
-- **Validation that doubles as documentation** — one Zod schema can validate a request *and* generate the OpenAPI spec. No hand-maintained Swagger YAML to drift out of sync.
+- **Validation that doubles as documentation** — one Zod schema can validate a request _and_ generate the OpenAPI spec. No hand-maintained Swagger YAML to drift out of sync.
 - **Secure-by-default** — CSRF synchronised-token protection and server-side sessions stored in MongoDB are wired in from the first request.
 - **Native ESM with sane imports** — `#/…` path aliases work in both `tsx` (dev) and compiled `node` (production).
 - **Graceful shutdown** — `SIGINT` closes the DB connection and the HTTP server cleanly.
@@ -98,7 +100,6 @@ Most Express starters give you an `app.js` and a prayer. This one ships the infr
   </table>
 </div>
 
-
 ---
 
 ## Requirements
@@ -145,13 +146,13 @@ In development, interactive API docs are available at **http://localhost:3000/do
 
 Create a `.env` at the project root. The app validates these at startup and **exits immediately if any are missing or malformed**.
 
-| Variable | Required | Type / rule | Default | Notes |
-| --- | --- | --- | --- | --- |
-| `NODE_ENV` | No | `development` \| `production` \| `test` | `development` | Switches static serving and docs behaviour. **Set by the npm scripts via `cross-env`, not from `.env`** (see below) |
-| `PORT` | No | number | `3000` | Coerced from string |
-| `JWT_KEY` | **Yes** | string, min 32 chars | — | Also used as the session secret |
-| `CORS_URL` | **Yes** | valid URL | — | The single allowed CORS origin (credentials enabled) |
-| `DB_URI` | **Yes** | URL starting with `mongodb` | — | MongoDB connection string |
+| Variable   | Required | Type / rule                             | Default       | Notes                                                                                                               |
+| ---------- | -------- | --------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV` | No       | `development` \| `production` \| `test` | `development` | Switches static serving and docs behaviour. **Set by the npm scripts via `cross-env`, not from `.env`** (see below) |
+| `PORT`     | No       | number                                  | `3000`        | Coerced from string                                                                                                 |
+| `JWT_KEY`  | **Yes**  | string, min 32 chars                    | —             | Also used as the session secret                                                                                     |
+| `CORS_URL` | **Yes**  | valid URL                               | —             | The single allowed CORS origin (credentials enabled)                                                                |
+| `DB_URI`   | **Yes**  | URL starting with `mongodb`             | —             | MongoDB connection string                                                                                           |
 
 Example `.env`:
 
@@ -171,14 +172,14 @@ DB_URI=mongodb://127.0.0.1:27017/modern-express
 
 ## npm scripts
 
-| Script | Command | Purpose |
-| --- | --- | --- |
-| `pnpm dev` | `cross-env NODE_ENV=development tsx watch --inspect src/index.ts` | Hot-reloading dev server with the Node inspector |
-| `pnpm build` | `tsc && tsc-alias --resolve-full-paths` | Compile to `dist/` and rewrite `#/` aliases |
-| `pnpm start` | `cross-env NODE_ENV=production node dist/index.js` | Run the compiled production build |
-| `pnpm clear` | `rm -rf dist` | Remove build output |
-| `pnpm lint` | `eslint .` | Lint the codebase |
-| `pnpm lint:fix` | `eslint . --fix` | Lint and auto-fix |
+| Script          | Command                                                           | Purpose                                          |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------------ |
+| `pnpm dev`      | `cross-env NODE_ENV=development tsx watch --inspect src/index.ts` | Hot-reloading dev server with the Node inspector |
+| `pnpm build`    | `tsc && tsc-alias --resolve-full-paths`                           | Compile to `dist/` and rewrite `#/` aliases      |
+| `pnpm start`    | `cross-env NODE_ENV=production node dist/index.js`                | Run the compiled production build                |
+| `pnpm clear`    | `rm -rf dist`                                                     | Remove build output                              |
+| `pnpm lint`     | `eslint .`                                                        | Lint the codebase                                |
+| `pnpm lint:fix` | `eslint . --fix`                                                  | Lint and auto-fix                                |
 
 ---
 
@@ -235,8 +236,8 @@ Middleware is applied in a deliberate order in `src/index.ts`:
 Imports use the `#/` prefix instead of long relative paths:
 
 ```ts
-import env from "#/configurations/env";
-import router from "#/router/index";
+import env from '#/configurations/env';
+import router from '#/router/index';
 ```
 
 This works in **both** environments through three coordinated settings:
@@ -257,11 +258,11 @@ Sessions are persisted in MongoDB via `connect-mongo` (collection `sessions`, 7-
 
 `src/configurations/handle-error.ts` is the single place errors are turned into responses:
 
-| Thrown error | Status | Response shape |
-| --- | --- | --- |
-| `ZodError` | `400` | `{ code, message: "Validation error", details }` (pretty-printed) |
-| `MongoServerError` | `400` | `{ code, message: "Database error", details }` |
-| Anything else | `500` | `{ code, message, details: "Internal server error" }` |
+| Thrown error       | Status | Response shape                                                    |
+| ------------------ | ------ | ----------------------------------------------------------------- |
+| `ZodError`         | `400`  | `{ code, message: "Validation error", details }` (pretty-printed) |
+| `MongoServerError` | `400`  | `{ code, message: "Database error", details }`                    |
+| Anything else      | `500`  | `{ code, message, details: "Internal server error" }`             |
 
 Throw errors anywhere (or via `next(err)`) and they surface here in a consistent format.
 
@@ -285,33 +286,34 @@ Docs are **development-only** — they are not mounted when `NODE_ENV=production
 The pattern used by the sample `/user` endpoint:
 
 ```ts
+import type { Request, Response } from 'express';
 // src/router/user/get.ts
-import { z } from "zod";
-import type { Request, Response } from "express";
-import { registry } from "#/configurations/open-api-docs";
+import { z } from 'zod';
+
+import { registry } from '#/configurations/open-api-docs';
 
 const UserSchema = registry.register(
-  "User",
+  'User',
   z.object({
-    id: z.string().openapi({ example: "usr_123" }),
-    name: z.string().openapi({ example: "Alice" }),
-  })
+    id: z.string().openapi({ example: 'usr_123' }),
+    name: z.string().openapi({ example: 'Alice' }),
+  }),
 );
 
 registry.registerPath({
-  method: "get",
-  path: "/user",
-  summary: "Get user by ID",
+  method: 'get',
+  path: '/user',
+  summary: 'Get user by ID',
   responses: {
     200: {
-      description: "User details",
-      content: { "application/json": { schema: UserSchema } },
+      description: 'User details',
+      content: { 'application/json': { schema: UserSchema } },
     },
   },
 });
 
 export default async (_: Request, res: Response) => {
-  res.json({ id: "usr_123", name: "Alice" });
+  res.json({ id: 'usr_123', name: 'Alice' });
 };
 ```
 
@@ -319,17 +321,18 @@ Then bind it in the router and mount it:
 
 ```ts
 // src/router/user/index.ts
-import { Router } from "express";
-import getUser from "#/router/user/get";
+import { Router } from 'express';
+
+import getUser from '#/router/user/get';
 
 const router = Router();
-router.route("/user").get(getUser);
+router.route('/user').get(getUser);
 export default router;
 ```
 
 ```ts
 // src/router/index.ts
-import userRouter from "#/router/user/index";
+import userRouter from '#/router/user/index';
 router.use(userRouter);
 ```
 
@@ -367,4 +370,4 @@ Commented-out blocks show how to switch to **disk storage** (with a timestamped 
 
 ---
 
-*Built as a batteries-included starting point for modern Express APIs. Prune what you don't need and make it yours.*
+_Built as a batteries-included starting point for modern Express APIs. Prune what you don't need and make it yours._

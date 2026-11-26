@@ -1,11 +1,11 @@
-import chalk from "chalk";
-import boxen from "boxen";
-import { type Env } from "#/configurations/env";
-export default  (env: Env)=> (err: Error | undefined) => {
+import boxen from 'boxen';
+import chalk from 'chalk';
+
+import { type Env } from '@/configurations/env';
+export default (env: Env) => (err: Error | undefined) => {
   if (err) console.error(err);
-  process.on(
-    "unhandledRejection",
-    (reason) => console.log(chalk.red.bold("Unhandled Rejection:\n"), reason)
+  process.on('unhandledRejection', (reason) =>
+    console.log(chalk.red.bold('Unhandled Rejection:\n'), reason),
   );
 
   const content = [
