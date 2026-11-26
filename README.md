@@ -85,7 +85,7 @@ Most Express starters give you an `app.js` and a prayer. This one ships the infr
           <img src="./public/dotenv.svg" width="96" height="96" alt=".ENV" />
         </td>
         <td align="center" width="120">
-          <img src="./public/eslint.svg" width="96" height="96" alt="eslint" />
+          <img src="./public/oxlint.svg" width="96" height="96" alt="eslint" />
         </td>
       </tr>
       <tr>
