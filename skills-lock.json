@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "skills": {
+    "expressjs-docs": {
+      "source": "cookieMonsterDev/agents-skills",
+      "commit": "151a4da2d6de1bd92fd27d9907aa049d6fb8d934",
+      "sourceType": "github",
+      "skillPath": "skills/docs/expressjs-docs/SKILL.md",
+      "computedHash": "6e7234d3fa8f50ef79dd0c228f14436fd5707bc5cc833d601904500694dc9ffc"
+    },
+    "mongoose-mongodb": {
+      "source": "pluginagentmarketplace/custom-plugin-nodejs",
+      "commit": "adbdacbf26cb29a5008f06af6f1bb601d5aa56f2",
+      "sourceType": "github",
+      "skillPath": "skills/mongoose-mongodb/SKILL.md",
+      "computedHash": "a1dfb707e226717f6aeed5bb8362b4dde52970dbc5808540f9c81c310f939179"
+    },
+    "vite": {
+      "source": "antfu/skills",
+      "commit": "0ecc25a6dcc805074133f7315fb6965450c70990",
+      "sourceType": "github",
+      "skillPath": "skills/vite/SKILL.md",
+      "computedHash": "db9eea82d8bf6ce0f60a4a1d94a626c718df7d97160b5f1d5b150647e0c401b3"
+    },
+    "zod-4": {
+      "source": "prowler-cloud/prowler",
+      "commit": "1804d3d35cfd56307213364e7ae474bec44a5e8e",
+      "sourceType": "github",
+      "skillPath": "skills/zod-4/SKILL.md",
+      "computedHash": "6dd25d97ce3590e44bde22ee1281f0d9efcc92717d0d4a2b304d1979fcf64f1e"
+    }
+  }
+}
